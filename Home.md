@@ -24,7 +24,8 @@ This wiki is the basic introduction to the working of TidyWord, our future hopes
   3. 1. the word is present in the trie: in this case nothing much is to be done. 
   3. 2. the word is at least 75% similar to a base word: in this case we replaced the original word by the corresponding base word. 
   3. 3. the word is very dissimilar to any word present in the trie: we assumed that the word is a proper noun and gave more weight to it.  
-> The idea was to concentrate the word cloud to as small a volume as possible. Reducing words to their base forms also helped in achieving the goal of Stemming more quickly and efficiently.
+
+The idea was to concentrate the word cloud to as small a volume as possible. Reducing words to their base forms also helped in achieving the goal of Stemming more quickly and efficiently.
 4. The tidied output files were then passed through the [Porter's Stemmer](https://en.wikipedia.org/wiki/Stemming) to reduce inflected words to their stems. 
 5. We then made the word cloud using a trie. We formed the document vector by traversing the trie using Depth First Search. We calculated Euclidean distance, Cosine Similarity, Jaccard's Similarity and Pearson Correlation Coefficient all at once.
 
