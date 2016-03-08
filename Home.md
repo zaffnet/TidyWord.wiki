@@ -21,9 +21,9 @@ This wiki is the basic introduction to the working of TidyWord, our future hopes
 1.  We first accepted the input files and lists of stop and base words. Stop words are the most common words in a language (e.g., this, is, the, etc) that can be easily dropped without any effect. They are roughly around 600. Base words form a collection that is found in almost all dictionaries. Their list contains nouns, verbs and adjectives that are in their base forms (like play, rather than played, plays, playing, etc. and large instead of larger and largest). The base words list has about 20,000 - 25,000 terms.
 2. We dropped punctuations and special characters and then compared each word with the stop words. To implement this we used a Retrieval Tree (also called a trie) to store the stop words. The use of trie allowed us to compare for a stop word in nearly constant time.
 3. We then compared each word with the base words. Again we used a trie to store base words. Now three cases are possible: 
-  3. 1. the word is present in the trie: in this case nothing much is to be done. 
-  3. 2. the word is at least 75% similar to a base word: in this case we replaced the original word by the corresponding base word. 
-  3. 3. the word is very dissimilar to any word present in the trie: we assumed that the word is a proper noun and gave more weight to it.  
+  3. the word is present in the trie: in this case nothing much is to be done. 
+  3. the word is at least 75% similar to a base word: in this case we replaced the original word by the corresponding base word. 
+  3. the word is very dissimilar to any word present in the trie: we assumed that the word is a proper noun and gave more weight to it.  
 4. The tidied output files were then passed through the [Porter's Stemmer](https://en.wikipedia.org/wiki/Stemming) to reduce inflected words to their stems. 
 5. We then made the word cloud using a trie. We formed the document vector by traversing the trie using Depth First Search. We calculated Euclidean distance, Cosine Similarity, Jaccard's Similarity and Pearson Correlation Coefficient all at once.
 
